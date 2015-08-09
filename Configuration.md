@@ -1,4 +1,5 @@
-Configuration can be found here /config/destinations/Destination.conf.
+Configuration can be found here `/config/destinations/Destination.conf`. Any of Destination's features are easy to 
+toggle on or off, by setting `enabled` to false.
 
 ##Homes
 Configuration for homes can be found under "HomeSettings".
