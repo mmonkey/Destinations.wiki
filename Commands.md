@@ -1,6 +1,7 @@
 ###Homes
 Homes are locations that each player can set as their own private teleportation location. Destinations will calculate 
-which of a player's homes is closest when a player simply uses `/home` without any arguments.
+which of a player's homes is closest when a player simply uses `/home` without any arguments. If a player uses the 
+command `/sethome` with no arguments, Destinations will assign the name homeX, where x is the next available home number.
 
 |        Command       |       Arguments      |       Permission     |      Description     |
 | -------------------- | -------------------- | -------------------- | -------------------- |
