@@ -26,7 +26,7 @@ Configuration for teleports can be found under "TeleportSettings".
 | requestsExpireAfter  | number               | 20                   | Number of seconds before a call requests expires. |
 
 
-##BackSettings
+##Backs
 Configuration for backs can be found under "BackSettings".
 
 |         Node         |         Type         |        Default       |      Description     |
