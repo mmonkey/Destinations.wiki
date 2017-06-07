@@ -1,53 +1,43 @@
-Configuration can be found here `/config/destinations/Destination.conf`. Any of Destination's features are easy to 
-toggle on or off, by setting `enabled` to false.
+Configuration can be found in `/config/destinations/destinations.conf`.
 
-##Homes
-Configuration for homes can be found under "HomeSettings".
+## Command Settings
 
-|         Node         |         Type         |        Default       |      Description     |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| enabled              | true/false           | true                 | Enable or Disable Home related commands. |
-| maxHomes             | number               | 0                    | Maximum number of homes a player can have. O is unlimited. |
-
-
-##Warps
-Configuration for warps can be found under "WarpSettings".
-
-|         Node         |         Type         |        Default       |      Description     |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| enabled              | true/false           | true                 | Enable or Disable Warp related commands. |
+|         Node              |         Type         |        Default       |      Description     |
+| ------------------------- | -------------------- | -------------------- | -------------------- |
+| maximumHomes              | number               | 0                    | Maximum number of homes a player can have. 0 is unlimited. |
+| saveBackLocationOnDeath   | true/false           | true                 | Do player's locations get saved when they die? |
+| teleportRequestExpiration | number               | 30                   | Number of seconds before teleport requests expire. |
 
 
-##Teleportation
-Configuration for teleports can be found under "TeleportSettings".
+## Database Settings
+Currently **H2** and **MySQL** databases are supported.
 
 |         Node         |         Type         |        Default       |      Description     |
 | -------------------- | -------------------- | -------------------- | -------------------- |
-| enabled              | true/false           | true                 | Enable or Disable Teleportation related commands. |
-| requestsExpireAfter  | number               | 20                   | Number of seconds before a call requests expires. |
+| type                 | string               | H2                   | Database type.       |
+| url                  | string               | "jdbc:h2:file:.\\config\\destinations\\" | JDBC connection string path. |
+| database             | string               | destinations         | Database name.       |
+| username             | string               | ""                   | Database username.   |
+| password             | string               | ""                   | Database password.   |
 
 
-##Backs
-Configuration for backs can be found under "BackSettings".
+#### Example H2 database settings
 
-|         Node         |         Type         |        Default       |      Description     |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| enabled              | true/false           | true                 | Enable or Disable the back command. |
-| saveOnDeath          | true/false           | true                 | Allow players to use the back command to go to their death location. |
-
-
-##Database
-Configuration for database can be found under "DatabaseSettings".
-
-|         Node         |         Type         |        Default       |      Description     |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| webserver            | true/false           | false                | Allow the built-in H2 webserver to run on port 8082. Mostly use for diagnosing issues. |
+    "Database Settings" {
+        database=destinations
+        password="password"
+        type=H2
+        url="jdbc:h2:file:.\\config\\destinations\\"
+        username="root"
+    }
 
 
-##Other
-Configuration for other settings can be found at the bottom of the configuration file.
+#### Example MySQL database settings
 
-|         Node         |         Type         |        Default       |      Description     |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| databaseVersion      | N/A                  | N/A                  | This setting is used by Destinations to know which database version it is using. This information is used for upgrading purposes. |
-| maxHomes             | N/A                  | N/A                  | This setting is used by Destinations to know which config version it is using. This information is used for upgrading purposes. |
+    "Database Settings" {
+        database=destinations
+        password="password"
+        type=MySQL
+        url="jdbc:mysql://localhost:3306/"
+        username="root"
+    }
